@@ -5,7 +5,9 @@ from django.contrib.auth.admin import UserAdmin
 # Register your models here.
 @admin.register(User)
 class CustomeUserAdmin(UserAdmin):
-    add_fieldsets= UserAdmin.add_fieldsets + field
+    add_fieldsets= UserAdmin.add_fieldsets + (
+        ('Informations personnelles', {'fields': ('national_id', 'birth_date', 'phone')}),
+        )
 
 @admin.register(Doctor)
 class DoctorAdmin(admin.ModelAdmin):
