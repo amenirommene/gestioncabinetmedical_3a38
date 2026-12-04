@@ -1,4 +1,4 @@
-from time import timezone
+from django.utils import timezone
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.core.validators import FileExtensionValidator
@@ -31,4 +31,4 @@ class Appointment(models.Model):
             models.UniqueConstraint(fields=['doctor', 'appointment_date'], name='unique_doctor_appointment_date')
         ]
     def __str__(self):
-        return f"Appointment {self.id} - Patient: {self.patient.first_name} {self.patient.last_name}, Doctor: {self.doctor.first_name} {self.doctor.last_name}, Date: {self.date}, Time: {self.time}"
+        return f"Appointment {self.id} - Patient: {self.patient.first_name} {self.patient.last_name}, Doctor: {self.doctor.first_name} {self.doctor.last_name}, Date: {self.appointment_date}"

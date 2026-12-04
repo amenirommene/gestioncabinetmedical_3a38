@@ -6,16 +6,19 @@ from django.contrib.auth.admin import UserAdmin
 @admin.register(User)
 class CustomeUserAdmin(UserAdmin):
     add_fieldsets= UserAdmin.add_fieldsets + (
-        ('Informations personnelles', {'fields': ('national_id', 'birth_date', 'phone')}),
+        ('Informations personnelles', {'fields': ('first_name', 'last_name')}),
         )
 
 @admin.register(Doctor)
 class DoctorAdmin(admin.ModelAdmin):
-    list_display = ('last_name','first_name', 'license_number','phone',)
+    list_display = ( 'license_number','last_name','first_name','phone',)
     list_filter = ('spacialities',)  
+    search_fields = ('last_name', 'first_name', 'license_number')
+    fieldsets = ('Informations: ', {'fields':('username','first_name','last_name','license_number')}),
 @admin.register(Patient)
 class PatientAdmin(admin.ModelAdmin):
-    pass
+    search_fields = ('last_name', 'first_name', 'national_id')
+    fieldsets = ('Informations: ', {'fields':('username','first_name','last_name','national_id', 'birth_date')}),
 @admin.register(Speciality)
 class SpecialityAdmin(admin.ModelAdmin):
     list_display = ('name',)
