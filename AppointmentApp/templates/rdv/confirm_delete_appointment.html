@@ -1,0 +1,15 @@
+<div>
+  <h1>Supprimer le rendez-vous</h1>
+
+  <p>
+    Voulez-vous vraiment supprimer le rendez-vous du
+    <strong>{{ object.appointment_date|date:"d/m/Y H:i" }}</strong>
+    avec <strong>{{ object.doctor.get_full_name|default:object.doctor.username }}</strong> ?
+  </p>
+
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit">Oui, supprimer</button>
+    <a href="{% url 'delete_appointment' object.patient_id %}">Non, retour</a>
+  </form>
+</div>

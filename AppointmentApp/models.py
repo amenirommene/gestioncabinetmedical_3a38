@@ -16,14 +16,14 @@ class Appointment(models.Model):
                                     null=True, validators=[FileExtensionValidator(allowed_extensions=['pdf'])])
     status = models.CharField(max_length=10, choices=Status.choices, default=Status.PENDING)
     duration_minutes = models.PositiveIntegerField(default=30)  # Durée par défaut de 30 minutes
-    created_at = models.DateField(auto_now_add=True)
-    updated_at = models.DateField(auto_now=True)
-    appointment_date = models.DateField()
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    appointment_date = models.DateTimeField()
 
     def clean(self):
         # Vérification que la date du rendez-vous n'est pas dans le passé
         super().clean()  # Appel de la méthode clean du parent pour s'assurer que les autres validations sont effectuées
-        if self.appointment_date < timezone.localdate():
+        if self.appointment_date and self.appointment_date < timezone.now():
             raise ValidationError("La date du rendez-vous ne peut pas être dans le passé.")
 
     class Meta:
