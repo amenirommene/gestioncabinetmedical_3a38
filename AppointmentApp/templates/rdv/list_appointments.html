@@ -1,0 +1,7 @@
+{% for appointment in list %}
+    <li>{{appointment.appointment_date}} -
+        {{ appointment.doctor.first_name }} {{ appointment.doctor.last_name }} - {{ appointment.patient.first_name }} 
+        {{ appointment.patient.last_name }} - {{ appointment.date }}</li>
+{% empty %}
+    <p>Aucun rendez-vous</p>
+{% endfor %}

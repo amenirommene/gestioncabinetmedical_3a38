@@ -1,0 +1,8 @@
+
+<ul>
+{% for patient in list %}
+<li>{{patient.first_name}} {{patient.last_name}}</li>
+{% empty %}
+        <p>Aucun patient</p>
+{% endfor %}    
+</ul>

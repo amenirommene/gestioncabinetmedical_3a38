@@ -1,1 +1,16 @@
 hiiiiii {{nom}}
+<ul>
+{% for doctor in list %}
+<li>{{doctor.first_name}} {{doctor.last_name}}
+    <ul>
+        {% for s in doctor.spacialities.all %}
+        <li>{{s.name}}</li>
+        {% empty %}
+        <p>Aucune spécialité</p>
+        {% endfor %}
+    </ul>
+</li>
+{% empty %}
+        <p>Aucun médecin</p>
+{% endfor %}    
+</ul>
