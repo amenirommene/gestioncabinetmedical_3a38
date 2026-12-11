@@ -1,7 +1,9 @@
 {% for appointment in list %}
     <li>{{appointment.appointment_date}} -
         {{ appointment.doctor.first_name }} {{ appointment.doctor.last_name }} - {{ appointment.patient.first_name }} 
-        {{ appointment.patient.last_name }} - {{ appointment.date }}</li>
+        {{ appointment.patient.last_name }} - {{ appointment.date }}
+    <a href={% url 'update_appointment' appointment.id%}>Modifier</a>
+    <a href={% url 'delete_appointment' appointment.id%}>Supprimer</a></li>
 {% empty %}
     <p>Aucun rendez-vous</p>
 {% endfor %}
